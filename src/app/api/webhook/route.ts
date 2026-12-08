@@ -16,14 +16,11 @@ import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 import { createLuluPrintJob, type LuluShippingAddress } from "@/lib/lulu";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-03-31.basil",
-});
-
-// Required so Next.js doesn't parse the body — Stripe needs the raw bytes
-export const config = { api: { bodyParser: false } };
-
 export async function POST(req: NextRequest) {
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+    apiVersion: "2026-09-30.endive",
+  });
+
   const sig = req.headers.get("stripe-signature");
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
@@ -50,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     const format = session.metadata?.format as "hardcover" | "softcover";
-    const shipping = session.shipping_details;
+    const shipping = session.collected_information?.shipping_details;
     const customerEmail = session.customer_details?.email ?? "";
 
     if (!shipping?.address || !format) {

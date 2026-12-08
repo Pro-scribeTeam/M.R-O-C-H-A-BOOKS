@@ -1,31 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2025-03-31.basil",
-});
-
-// ── Prices ────────────────────────────────────────────────────────────────────
-// Set your retail prices here (in cents).
-// Make sure they cover Lulu's print cost + your desired margin.
-// Lulu approximate print costs (6"×9" B&W, ~300 pages):
-//   Hardcover: ~$20–22   Softcover: ~$6–8
 const PRICES = {
   hardcover: {
     name: "The Bear's Aggression — Hardcover",
     description: "Case-laminate hardback edition by M.R. Ocha",
     amount: 2999, // $29.99
-    image: `${process.env.NEXT_PUBLIC_SITE_URL}/book-cover-hardback.jpg`,
   },
   softcover: {
     name: "The Bear's Aggression — Softcover",
     description: "Perfect-bound paperback edition by M.R. Ocha",
     amount: 1999, // $19.99
-    image: `${process.env.NEXT_PUBLIC_SITE_URL}/book-cover-hardback.jpg`,
   },
 };
 
 export async function POST(req: NextRequest) {
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
+    apiVersion: "2026-09-30.endive",
+  });
+
   const { format } = await req.json() as { format: "hardcover" | "softcover" };
 
   if (!PRICES[format]) {
@@ -37,7 +30,6 @@ export async function POST(req: NextRequest) {
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
-    payment_method_types: ["card"],
     line_items: [
       {
         quantity: 1,
@@ -47,7 +39,7 @@ export async function POST(req: NextRequest) {
           product_data: {
             name: price.name,
             description: price.description,
-            images: [price.image],
+            images: [`${siteUrl}/book-cover-hardback.jpg`],
           },
         },
       },
