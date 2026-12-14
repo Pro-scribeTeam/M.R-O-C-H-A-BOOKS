@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import BackgroundMusic from "@/components/ui/BackgroundMusic";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -33,9 +34,12 @@ export default function Navbar() {
             Author
           </a>
         </div>
-        <Button href="#buy" variant="primary" className="!px-5 !py-2.5 !text-xs">
-          Get the Book
-        </Button>
+        <div className="flex items-center gap-3">
+          <BackgroundMusic />
+          <Button href="#buy" variant="primary" className="!px-5 !py-2.5 !text-xs">
+            Get the Book
+          </Button>
+        </div>
       </nav>
     </header>
   );
