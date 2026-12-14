@@ -14,6 +14,7 @@ import {
   DeviceMobile,
 } from "@phosphor-icons/react";
 import { AnimatedSection, AnimatedItem } from "@/components/ui/AnimatedSection";
+import BackgroundMusic from "@/components/ui/BackgroundMusic";
 
 // ─── Audio Player ─────────────────────────────────────────────────────────────
 
@@ -194,6 +195,9 @@ export default function OrderPage() {
           </Link>
           <span className="text-white/20">/</span>
           <span className="text-sm text-white/40">Get the Book</span>
+          <div className="ml-auto flex items-center">
+            <BackgroundMusic />
+          </div>
         </div>
       </div>
 
