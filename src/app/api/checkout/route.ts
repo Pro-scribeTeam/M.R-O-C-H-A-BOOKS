@@ -1,6 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
 
+// ── Prices ────────────────────────────────────────────────────────────────────
+// Set your retail prices here (in cents).
+// Make sure they cover Lulu's print cost + your desired margin.
+// Lulu production cost for The Bear's Aggression (Digest 5.5x8.5, 184pp, B&W),
+// both CONFIRMED via the Lulu Pricing Calculator:
+//   Softcover (Perfect Bound, glossy): $6.59/book
+//   Hardcover (Case Wrap, matte):      $15.28/book
 const PRICES = {
   hardcover: {
     name: "The Bear's Aggression — Hardcover",
