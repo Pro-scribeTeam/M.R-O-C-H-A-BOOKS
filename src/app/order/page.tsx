@@ -65,7 +65,7 @@ function AudioPlayer() {
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Replace /audiobook-sample.mp3 with your actual audio file in /public */}
+      {/* Chapter 1, narrated by Dwight */}
       <audio
         ref={audioRef}
         src="/audiobook-sample.mp3"
