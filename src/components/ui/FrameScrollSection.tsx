@@ -44,22 +44,63 @@ export default function FrameScrollSection({
   const [loaded, setLoaded] = useState(false);
   const [visibleIds, setVisibleIds] = useState<string[]>([]);
 
-  // Preload frames
+  // Load frames only when the section is near the screen, a few at a time and in order,
+  // so the page isn't downloading every scene's frames at once while the visitor scrolls.
   useEffect(() => {
-    let loadedCount = 0;
-    const imgs: HTMLImageElement[] = [];
-
-    for (let i = 1; i <= frameCount; i++) {
-      const img = new Image();
-      img.src = `${framesPath}/frame_${String(i).padStart(framePad, "0")}.jpg`;
-      img.onload = () => {
-        loadedCount++;
-        setLoadProgress(loadedCount / frameCount);
-        if (loadedCount === frameCount) setLoaded(true);
-      };
-      imgs.push(img);
-    }
+    const section = sectionRef.current;
+    if (!section) return;
+    let cancelled = false;
+    let started = false;
+    const imgs: HTMLImageElement[] = new Array(frameCount);
     framesRef.current = imgs;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      let next = 0;
+      let done = 0;
+      let lastPct = -1;
+      const loadNext = () => {
+        if (cancelled || next >= frameCount) return;
+        const i = next++;
+        const img = new Image();
+        img.decoding = "async";
+        const finish = () => {
+          if (cancelled) return;
+          done++;
+          if (i === 0) {
+            setLoaded(true);
+            drawFrame(currentFrameRef.current);
+          }
+          const pct = Math.floor((done / frameCount) * 20); // at most ~20 progress updates
+          if (pct !== lastPct) {
+            lastPct = pct;
+            setLoadProgress(done / frameCount);
+          }
+          loadNext();
+        };
+        img.onload = finish;
+        img.onerror = finish;
+        img.src = `${framesPath}/frame_${String(i + 1).padStart(framePad, "0")}.jpg`;
+        imgs[i] = img;
+      };
+      for (let k = 0; k < 6; k++) loadNext();
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          start();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "150% 0px" },
+    );
+    io.observe(section);
+    return () => {
+      cancelled = true;
+      io.disconnect();
+    };
   }, [framesPath, frameCount, framePad]);
 
   // Canvas resize (DPR-aware)
@@ -86,8 +127,16 @@ export default function FrameScrollSection({
 
   function drawFrame(index: number) {
     const canvas = canvasRef.current;
-    const img = framesRef.current[index];
-    if (!canvas || !img || !img.complete || img.naturalWidth === 0) return;
+    const frames = framesRef.current;
+    let img: HTMLImageElement | undefined;
+    for (let i = index; i >= 0; i--) {
+      const f = frames[i];
+      if (f && f.complete && f.naturalWidth > 0) {
+        img = f;
+        break;
+      }
+    }
+    if (!canvas || !img) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
