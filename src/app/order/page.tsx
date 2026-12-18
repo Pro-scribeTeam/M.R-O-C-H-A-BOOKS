@@ -197,7 +197,7 @@ export default function OrderPage() {
           <span className="text-sm text-white/40">Get the Book</span>
           <div className="flex flex-1 items-center justify-center gap-8">
             <Link href="/about" className="text-sm text-white/70 transition hover:text-white">
-              Author
+              About Author
             </Link>
           </div>
           <div className="flex items-center">

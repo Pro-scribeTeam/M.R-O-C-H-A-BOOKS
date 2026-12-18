@@ -31,7 +31,7 @@ export default function Navbar() {
             Excerpt
           </a>
           <a href="/about" className="text-sm text-white/70 transition hover:text-white">
-            Author
+            About Author
           </a>
         </div>
         <div className="flex items-center gap-3">
