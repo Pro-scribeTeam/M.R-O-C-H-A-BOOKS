@@ -4,8 +4,8 @@ import { AnimatedSection, AnimatedItem } from "@/components/ui/AnimatedSection";
 import { EyebrowBadge } from "@/components/ui/EyebrowBadge";
 
 const stats = [
-  { label: "Pages", value: "412" },
-  { label: "Chapters", value: "34" },
+  { label: "Pages", value: "341" },
+  { label: "Chapters", value: "37" },
   { label: "Theater", value: "Eastern Front" },
 ];
 

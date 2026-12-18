@@ -29,15 +29,15 @@ export const BOOK_FILES = {
 // ── POD Package IDs ───────────────────────────────────────────────────────────
 // These identify the exact print spec (trim size, paper, binding, colour).
 // Confirmed via Lulu's Pricing Calculator (developers.lulu.com) for
-// The Bear's Aggression: Digest trim (5.5"x8.5"), 184pp, B&W interior,
+// The Bear's Aggression: Digest trim (5.5"x8.5"), 341pp, B&W interior,
 // 60# Cream Uncoated paper. Both CONFIRMED against live Lulu pricing data.
 //
 // Softcover — Paperback Perfect Bound, glossy cover:
-//   Spine width 0.474in (12.04mm) · cover size 11.724x8.75in
-//   production cost $6.59/book · min-max page count 32-800
+//   Spine width 0.828in (21.03mm) · cover size 12.078x8.75in
+//   production cost $10.52/book · min-max page count 32-800
 // Hardcover — Case Wrap, matte cover:
-//   Spine width 0.688in (17.48mm) · cover size 13.438x10.25in
-//   production cost $15.28/book · min-max page count 24-800
+//   Spine width 1.063in (27mm) · cover size 13.813x10.25in
+//   production cost $19.21/book · min-max page count 24-800
 export const POD_PACKAGES = {
   hardcover: process.env.LULU_POD_HARDCOVER ?? "0550X0850BWSTDCW060UC444MXX",
   softcover: process.env.LULU_POD_SOFTCOVER ?? "0550X0850BWSTDPB060UC444GXX",
