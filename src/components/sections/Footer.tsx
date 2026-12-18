@@ -11,7 +11,7 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} OCHA Books. The Bear&apos;s Aggression by M.R. Ocha.
         </p>
         <a
-          href="#buy"
+          href="/#buy"
           className="flex items-center gap-1 text-xs uppercase tracking-wider text-white/50 transition hover:text-white"
         >
           Get the book <ArrowUpRight size={14} weight="bold" />

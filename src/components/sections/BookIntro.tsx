@@ -40,6 +40,12 @@ export default function BookIntro() {
             <div>
               <p className="text-xs uppercase tracking-wider text-white/40">Author</p>
               <p className="mt-2 text-xl font-semibold tracking-tight text-white">M.R. Ocha</p>
+              <a
+                href="/about"
+                className="mt-3 inline-block text-xs font-semibold uppercase tracking-wider text-accent-2 transition hover:text-white"
+              >
+                About the author &rarr;
+              </a>
             </div>
             <div className="mt-8 grid grid-cols-3 gap-4">
               {stats.map((s) => (

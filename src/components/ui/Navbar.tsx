@@ -30,7 +30,7 @@ export default function Navbar() {
           <a href="#excerpt" className="text-sm text-white/70 transition hover:text-white">
             Excerpt
           </a>
-          <a href="#author" className="text-sm text-white/70 transition hover:text-white">
+          <a href="/about" className="text-sm text-white/70 transition hover:text-white">
             Author
           </a>
         </div>
