@@ -324,10 +324,11 @@ export default function OrderPage() {
                 <a
                   href="#"
                   download
-                  className="mt-2 inline-flex w-fit items-center gap-2 rounded-2xl border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/25 active:scale-[0.98]"
+                  className="mt-2 inline-flex w-fit items-center gap-3 rounded-2xl border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/25 active:scale-[0.98]"
                 >
                   <DownloadSimple size={16} weight="bold" />
                   Download Full Audiobook
+                  <span className="text-accent">$12.99</span>
                 </a>
               </AnimatedItem>
 
