@@ -104,6 +104,20 @@ function AudioPlayer() {
   );
 }
 
+// ─── Checkout ───────────────────────────────────────────────────────────────────
+
+type Format = "hardcover" | "softcover" | "audiobook";
+
+async function startCheckout(format: Format): Promise<string | null> {
+  const res = await fetch("/api/checkout", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ format }),
+  });
+  const data = await res.json();
+  return data.url ?? null;
+}
+
 // ─── Order Card ────────────────────────────────────────────────────────────────
 
 function OrderCard({
@@ -118,7 +132,7 @@ function OrderCard({
   label: string;
   sub: string;
   price: string;
-  format: "hardcover" | "softcover";
+  format: Format;
   accent?: boolean;
 }) {
   const [loading, setLoading] = useState(false);
@@ -126,13 +140,9 @@ function OrderCard({
   const handleOrder = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ format }),
-      });
-      const data = await res.json();
-      if (data.url) window.location.href = data.url;
+      const url = await startCheckout(format);
+      if (url) window.location.href = url;
+      else setLoading(false);
     } catch (err) {
       console.error("Checkout error:", err);
       setLoading(false);
@@ -174,6 +184,43 @@ function OrderCard({
       >
         {loading ? "Redirecting…" : price}
       </div>
+    </button>
+  );
+}
+
+// ─── Audiobook Checkout Button ───────────────────────────────────────────────
+
+function AudiobookCheckoutButton() {
+  const [loading, setLoading] = useState(false);
+
+  const handleOrder = async () => {
+    setLoading(true);
+    try {
+      const url = await startCheckout("audiobook");
+      if (url) window.location.href = url;
+      else setLoading(false);
+    } catch (err) {
+      console.error("Checkout error:", err);
+      setLoading(false);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleOrder}
+      disabled={loading}
+      className="mt-2 inline-flex w-fit items-center gap-3 rounded-2xl border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/25 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {loading ? (
+        <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
+          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+        </svg>
+      ) : (
+        <DownloadSimple size={16} weight="bold" />
+      )}
+      {loading ? "Redirecting…" : "Download Full Audiobook"}
+      {!loading && <span className="text-accent">$12.99</span>}
     </button>
   );
 }
@@ -320,16 +367,7 @@ export default function OrderPage() {
                   Hear the first chapter narrated before you commit. Full
                   audiobook download available below.
                 </p>
-                {/* Replace href="#" with your download link or file path */}
-                <a
-                  href="#"
-                  download
-                  className="mt-2 inline-flex w-fit items-center gap-3 rounded-2xl border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/15 hover:border-white/25 active:scale-[0.98]"
-                >
-                  <DownloadSimple size={16} weight="bold" />
-                  Download Full Audiobook
-                  <span className="text-accent">$12.99</span>
-                </a>
+                <AudiobookCheckoutButton />
               </AnimatedItem>
 
               <AnimatedItem>
