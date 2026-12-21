@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ received: true });
     }
 
-    const format = session.metadata?.format as "hardcover" | "softcover" | "audiobook";
+    const format = session.metadata?.format as "hardcover" | "softcover" | "audiobook" | "ebook";
     const customerEmail = session.customer_details?.email ?? "";
 
     if (!format) {
@@ -54,10 +54,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Missing data" }, { status: 400 });
     }
 
-    // Audiobook is a digital download — no print job, no shipping address.
-    // The success page unlocks the download once it confirms this session paid.
-    if (format === "audiobook") {
-      console.log(`Audiobook purchased for session ${session.id} (${customerEmail})`);
+    // Audiobook and eBook are digital downloads — no print job, no shipping
+    // address. The success page unlocks the download once it confirms paid.
+    if (format === "audiobook" || format === "ebook") {
+      console.log(`${format} purchased for session ${session.id} (${customerEmail})`);
       return NextResponse.json({ received: true });
     }
 

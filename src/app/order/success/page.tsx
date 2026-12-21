@@ -3,13 +3,14 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { CheckCircle, Package, ArrowLeft, DownloadSimple, Headphones } from "@phosphor-icons/react";
+import { CheckCircle, Package, ArrowLeft, DownloadSimple, Headphones, DeviceMobile } from "@phosphor-icons/react";
 import { useSearchParams } from "next/navigation";
 
 type OrderStatus =
   | { state: "loading" }
   | { state: "physical" }
   | { state: "audiobook" }
+  | { state: "ebook" }
   | { state: "unknown" };
 
 function useOrderStatus(): OrderStatus {
@@ -32,6 +33,8 @@ function useOrderStatus(): OrderStatus {
           setStatus({ state: "unknown" });
         } else if (data.format === "audiobook") {
           setStatus({ state: "audiobook" });
+        } else if (data.format === "ebook") {
+          setStatus({ state: "ebook" });
         } else {
           setStatus({ state: "physical" });
         }
@@ -129,6 +132,42 @@ function SuccessContent() {
               >
                 <DownloadSimple size={16} weight="bold" />
                 Download Full Audiobook
+              </a>
+            </div>
+          </div>
+        </div>
+      </SuccessCard>
+    );
+  } else if (status.state === "ebook") {
+    content = (
+      <SuccessCard
+        eyebrow="Order Confirmed"
+        heading="Your eBook is ready."
+        body={
+          <>
+            Thank you for your order. Your digital copy of{" "}
+            <span className="text-white">The Bear&apos;s Aggression</span> is
+            ready to download below.
+          </>
+        }
+      >
+        <div className="w-full rounded-2xl border border-white/8 bg-white/[0.03] p-6 text-left">
+          <div className="flex items-start gap-4">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/20">
+              <DeviceMobile size={16} className="text-accent" />
+            </div>
+            <div className="flex flex-1 flex-col gap-3">
+              <p className="font-semibold text-white">Download your eBook</p>
+              <p className="text-sm text-white/50">
+                A copy of this download link has also been emailed to you.
+              </p>
+              <a
+                href="/ebook-full.epub"
+                download
+                className="mt-1 inline-flex w-fit items-center gap-2 rounded-2xl bg-accent px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:bg-accent-2 active:scale-[0.98]"
+              >
+                <DownloadSimple size={16} weight="bold" />
+                Download eBook
               </a>
             </div>
           </div>

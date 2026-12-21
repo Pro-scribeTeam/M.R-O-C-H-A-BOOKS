@@ -8,8 +8,8 @@ import Stripe from "stripe";
 // both CONFIRMED via the Lulu Pricing Calculator:
 //   Softcover (Perfect Bound, glossy): $10.52/book
 //   Hardcover (Case Wrap, matte):      $19.21/book
-// Audiobook is a digital download — no Lulu print job, no shipping address.
-type Format = "hardcover" | "softcover" | "audiobook";
+// Audiobook and eBook are digital downloads — no Lulu print job, no shipping address.
+type Format = "hardcover" | "softcover" | "audiobook" | "ebook";
 
 const PHYSICAL_FORMATS: Format[] = ["hardcover", "softcover"];
 
@@ -28,6 +28,11 @@ const PRICES: Record<Format, { name: string; description: string; amount: number
     name: "The Bear's Aggression — Audiobook",
     description: "Full unabridged audiobook download, narrated by Dwight",
     amount: 1299, // $12.99
+  },
+  ebook: {
+    name: "The Bear's Aggression — eBook",
+    description: "Digital eBook edition by M.R. Ocha",
+    amount: 1099, // $10.99
   },
 };
 

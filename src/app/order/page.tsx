@@ -106,7 +106,7 @@ function AudioPlayer() {
 
 // ─── Checkout ───────────────────────────────────────────────────────────────────
 
-type Format = "hardcover" | "softcover" | "audiobook";
+type Format = "hardcover" | "softcover" | "audiobook" | "ebook";
 
 async function startCheckout(format: Format): Promise<string | null> {
   const res = await fetch("/api/checkout", {
@@ -188,15 +188,23 @@ function OrderCard({
   );
 }
 
-// ─── Audiobook Checkout Button ───────────────────────────────────────────────
+// ─── Digital Checkout Button ─────────────────────────────────────────────────
 
-function AudiobookCheckoutButton() {
+function DigitalCheckoutButton({
+  format,
+  label,
+  price,
+}: {
+  format: "audiobook" | "ebook";
+  label: string;
+  price: string;
+}) {
   const [loading, setLoading] = useState(false);
 
   const handleOrder = async () => {
     setLoading(true);
     try {
-      const url = await startCheckout("audiobook");
+      const url = await startCheckout(format);
       if (url) window.location.href = url;
       else setLoading(false);
     } catch (err) {
@@ -219,8 +227,8 @@ function AudiobookCheckoutButton() {
       ) : (
         <DownloadSimple size={16} weight="bold" />
       )}
-      {loading ? "Redirecting…" : "Download Full Audiobook"}
-      {!loading && <span className="text-accent">$12.99</span>}
+      {loading ? "Redirecting…" : label}
+      {!loading && <span className="text-accent">{price}</span>}
     </button>
   );
 }
@@ -367,7 +375,11 @@ export default function OrderPage() {
                   Hear the first chapter narrated before you commit. Full
                   audiobook download available below.
                 </p>
-                <AudiobookCheckoutButton />
+                <DigitalCheckoutButton
+                  format="audiobook"
+                  label="Download Full Audiobook"
+                  price="$12.99"
+                />
               </AnimatedItem>
 
               <AnimatedItem>
@@ -412,6 +424,11 @@ export default function OrderPage() {
                 Read on any device — Kindle, tablet, phone, or desktop.
                 Instant download, no waiting.
               </p>
+              <DigitalCheckoutButton
+                format="ebook"
+                label="Download eBook"
+                price="$10.99"
+              />
               <div className="flex flex-col gap-3 sm:flex-row">
                 {/* Replace href="#" with your Kindle/ebook store links */}
                 <a
